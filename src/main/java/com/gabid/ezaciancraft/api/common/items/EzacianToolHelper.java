@@ -374,7 +374,8 @@ public class EzacianToolHelper {
     public static void breakVeinWood(ItemStack stack, World world, EntityPlayer player, int x, int y, int z) {
         Block blck = world.getBlock(x, y, z);
         if (Utils.isWoodLog(world, x, y, z)) {
-            while (blck != Blocks.air) {
+            int guard = 0;
+            while (blck != Blocks.air && guard++ < 32768) {
                 BlockUtils.breakFurthestBlock(world, x, y, z, blck, player);
                 if ((stack.isItemStackDamageable() || stack.getItemDamage() > 0)
                     && stack.getItem() instanceof ItemTool) {
@@ -422,7 +423,8 @@ public class EzacianToolHelper {
         Coord4D orig = new Coord4D(x, y, z, player.worldObj.provider.dimensionId);
 
         if (isVeinableWood && !player.capabilities.isCreativeMode) {
-            while (blck != Blocks.air) {
+            int guard = 0;
+            while (blck != Blocks.air && guard++ < 32768) {
                 BlockUtils.breakFurthestBlock(world, x, y, z, blck, player);
                 if ((stack.isItemStackDamageable() || stack.getItemDamage() > 0)
                     && stack.getItem() instanceof ItemTool) {

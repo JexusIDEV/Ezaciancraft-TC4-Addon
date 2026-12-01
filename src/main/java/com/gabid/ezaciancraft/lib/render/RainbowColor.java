@@ -2,7 +2,7 @@ package com.gabid.ezaciancraft.lib.render;
 
 import static thaumcraft.common.lib.utils.Utils.clamp_float;
 
-import net.royawesome.jlibnoise.MathHelper;
+import net.minecraft.util.MathHelper;
 
 // from our furry protegen dragon
 // from hammerlib - Zeith
@@ -15,9 +15,10 @@ public class RainbowColor {
         float g = 1;
         float b = 1;
 
-        long time = Math.abs(System.currentTimeMillis() + offset) % fullSycleInMilis;
-        long msPerSector = fullSycleInMilis / 3L;
-        int currentSector = MathHelper.floor((double) time / (double) msPerSector) + 1;
+        long cycle = Math.max(1L, fullSycleInMilis);
+        long time = Math.abs(System.currentTimeMillis() + offset) % cycle;
+        long msPerSector = Math.max(1L, cycle / 3L);
+        int currentSector = Math.min(3, MathHelper.floor_double((double) time / (double) msPerSector) + 1);
         float sectorProgression = (time % msPerSector) / (float) msPerSector;
         float sectorDepth = sectorProgression * 2F;
         if (sectorDepth > 1) sectorDepth = 2 - sectorDepth;

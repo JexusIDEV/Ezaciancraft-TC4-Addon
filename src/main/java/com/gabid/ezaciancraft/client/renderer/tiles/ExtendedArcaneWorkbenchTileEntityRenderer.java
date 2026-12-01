@@ -17,11 +17,11 @@ public class ExtendedArcaneWorkbenchTileEntityRenderer extends TileEntitySpecial
 
     public void renderTEAndWand(TileEntityExtendedArcaneWorkbench arcaneWorkbenchTE, double x, double y, double z,
         float ticks) {
-        if (arcaneWorkbenchTE.func_70301_a(10) != null && arcaneWorkbenchTE.func_70301_a(10)
+        if (arcaneWorkbenchTE.getStackInSlot(10) != null && arcaneWorkbenchTE.getStackInSlot(10)
             .getItem() instanceof ItemWandCasting) {
             GL11.glPushMatrix();
 
-            ItemStack copyWand = arcaneWorkbenchTE.func_70301_a(10)
+            ItemStack copyWand = arcaneWorkbenchTE.getStackInSlot(10)
                 .copy();
             copyWand.stackSize = 1;
             ItemWandCasting wandItem = (ItemWandCasting) copyWand.getItem();

@@ -136,8 +136,7 @@ public class TileEntityWirelessEssentiaInterfaceInput extends TileThaumcraft
         super.updateEntity();
         this.hasRedstone = this.worldObj.isBlockIndirectlyGettingPowered(this.xCoord, this.yCoord, this.zCoord);
         if (!this.worldObj.isRemote && this.ticks++ % 5 == 0) {
-            if ((this.essentiaList.visSize() >= 0 || this.currentStoredVis < this.maxCapacityEssentiaVis)
-                && !this.hasRedstone) {
+            if (this.currentStoredVis < this.maxCapacityEssentiaVis && !this.hasRedstone) {
                 this.essentiaSources = EzacianEssentiaWirelessHandler.getNearestEssentiaHandler(
                     this.worldObj,
                     this.xCoord,
@@ -169,9 +168,10 @@ public class TileEntityWirelessEssentiaInterfaceInput extends TileThaumcraft
     @Override
     public int addToContainer(Aspect aspect, int amount) {
         if (amount != 0) {
-            if (this.currentStoredVis < this.maxCapacityEssentiaVis || this.currentStoredVis == 0) {
-                this.essentiaList.add(aspect, amount);
-                int added = Math.min(amount, this.maxCapacityEssentiaVis - this.currentStoredVis);
+            int space = this.maxCapacityEssentiaVis - this.currentStoredVis;
+            int added = Math.min(amount, Math.max(0, space));
+            if (added > 0) {
+                this.essentiaList.add(aspect, added);
                 this.currentStoredVis += added;
                 amount -= added;
             }

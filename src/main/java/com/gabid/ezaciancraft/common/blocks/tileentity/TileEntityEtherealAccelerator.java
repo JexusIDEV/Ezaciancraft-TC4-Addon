@@ -6,8 +6,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.pengu.thaumcraft.additions.tileentity.TileTileBooster;
-import com.pengu.util.ForgeDirectionHelper;
+import com.gabid.ezaciancraft.lib.world.ForgeDirectionHelper;
 
 import thaumcraft.api.TileThaumcraft;
 
@@ -28,12 +27,11 @@ public class TileEntityEtherealAccelerator extends TileThaumcraft {
             int y = this.yCoord + ForgeDirectionHelper.getForgeDirectionYApplyed(dir);
             int z = this.zCoord + ForgeDirectionHelper.getForgeDirectionZApplyed(dir);
             TileEntity te = this.worldObj.getTileEntity(x, y, z) != null
-                && !(this.worldObj.getTileEntity(x, y, z) instanceof TileEntityEtherealAccelerator
-                    || this.worldObj.getTileEntity(x, y, z) instanceof TileTileBooster)
-                        ? this.worldObj.getTileEntity(x, y, z)
-                        : null;
+                && !(this.worldObj.getTileEntity(x, y, z) instanceof TileEntityEtherealAccelerator)
+                    ? this.worldObj.getTileEntity(x, y, z)
+                    : null;
             if (te != null && te.canUpdate()) {
-                for (int h = 0; h < this.accelerationSpeed; ++i) {
+                for (int h = 0; h < this.accelerationSpeed; ++h) {
                     te.updateEntity();
                     te.markDirty();
                     te.getWorldObj()
@@ -56,6 +54,6 @@ public class TileEntityEtherealAccelerator extends TileThaumcraft {
 
     @Override
     public void readCustomNBT(NBTTagCompound nbttagcompound) {
-        this.accelerationSpeed = nbttagcompound.getInteger(EA_ACCELERATION_SPEED);
+        this.accelerationSpeed = Math.max(1, nbttagcompound.getInteger(EA_ACCELERATION_SPEED));
     }
 }

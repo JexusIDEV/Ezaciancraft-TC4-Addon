@@ -53,9 +53,9 @@ public class ScreenExtendedArcaneWorkbench extends GuiContainer {
         this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
         GL11.glDisable(GL11.GL_BLEND);
         ItemWandCasting wand = null;
-        if (this.arcaneWorkbenchTE.func_70301_a(10) != null && this.arcaneWorkbenchTE.func_70301_a(10)
+        if (this.arcaneWorkbenchTE.getStackInSlot(10) != null && this.arcaneWorkbenchTE.getStackInSlot(10)
             .getItem() instanceof ItemWandCasting) {
-            wand = (ItemWandCasting) this.arcaneWorkbenchTE.func_70301_a(10)
+            wand = (ItemWandCasting) this.arcaneWorkbenchTE.getStackInSlot(10)
                 .getItem();
         }
 
@@ -74,11 +74,11 @@ public class ScreenExtendedArcaneWorkbench extends GuiContainer {
                             - 0.2F);
                     if (wand != null) {
                         amt *= wand.getConsumptionModifier(
-                            this.arcaneWorkbenchTE.func_70301_a(10),
+                            this.arcaneWorkbenchTE.getStackInSlot(10),
                             this.inventoryPlayer.player,
                             primal,
                             true);
-                        if (amt * 100.0F <= (float) wand.getVis(this.arcaneWorkbenchTE.func_70301_a(10), primal)) {
+                        if (amt * 100.0F <= (float) wand.getVis(this.arcaneWorkbenchTE.getStackInSlot(10), primal)) {
                             alpha = 1.0F;
                         }
                     }
@@ -103,7 +103,7 @@ public class ScreenExtendedArcaneWorkbench extends GuiContainer {
 
             if (wand != null && cost != null
                 && !wand.consumeAllVisCrafting(
-                    this.arcaneWorkbenchTE.func_70301_a(10),
+                    this.arcaneWorkbenchTE.getStackInSlot(10),
                     this.inventoryPlayer.player,
                     cost,
                     false)) {

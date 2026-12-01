@@ -114,18 +114,18 @@ public class ContainerExtendedArcaneWorkbench extends Container {
         InventoryCrafting ic = new InventoryCrafting(new ContainerDummy(), 3, 3);
 
         for (int a = 0; a < 9; ++a) {
-            ic.setInventorySlotContents(a, this.arcaneWorkTE.func_70301_a(a));
+            ic.setInventorySlotContents(a, this.arcaneWorkTE.getStackInSlot(a));
         }
 
         this.arcaneWorkTE.setInventorySlotContentsSoftly(
             9,
             CraftingManager.getInstance()
                 .findMatchingRecipe(ic, this.arcaneWorkTE.getWorldObj()));
-        if (this.arcaneWorkTE.func_70301_a(9) == null && this.arcaneWorkTE.func_70301_a(10) != null
-            && this.arcaneWorkTE.func_70301_a(10)
+        if (this.arcaneWorkTE.getStackInSlot(9) == null && this.arcaneWorkTE.getStackInSlot(10) != null
+            && this.arcaneWorkTE.getStackInSlot(10)
                 .getItem() instanceof ItemWandCasting wand) {
             if (wand.consumeAllVisCrafting(
-                this.arcaneWorkTE.func_70301_a(10),
+                this.arcaneWorkTE.getStackInSlot(10),
                 this.playerInv.player,
                 ThaumcraftCraftingManager.findMatchingArcaneRecipeAspects(this.arcaneWorkTE, this.playerInv.player),
                 false)) {

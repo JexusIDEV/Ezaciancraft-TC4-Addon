@@ -78,10 +78,11 @@ public class EzacianCraftWorldGen implements IWorldGenerator {
         int maxVeinSize, int chancesToSpawn, int minY, int maxY) {
         for (int i = 0; i < chancesToSpawn; ++i) {
             int posX = chunkXPos + random.nextInt(16);
-            int posY = minY + random.nextInt(maxY - minY);
+            int posY = minY + (maxY > minY ? random.nextInt(maxY - minY) : 0);
             int posZ = chunkZPos + random.nextInt(16);
-            new WorldGenMinable(block, 0, minVeinSize + random.nextInt(maxVeinSize - minVeinSize), Blocks.stone)
-                .generate(world, random, posX, posY, posZ);
+            int veinSize = Math
+                .max(1, minVeinSize + (maxVeinSize > minVeinSize ? random.nextInt(maxVeinSize - minVeinSize) : 0));
+            new WorldGenMinable(block, 0, veinSize, Blocks.stone).generate(world, random, posX, posY, posZ);
         }
     }
 }

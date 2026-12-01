@@ -34,49 +34,55 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    //runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.7.69-GTNH:dev")
-
     implementation fileTree(dir: 'libs', include: ['*.jar'])
 
-    //for this is thaumcraft addon
-    implementation("curse.maven:thaumcraft-223628:2227552")
-    implementation("curse.maven:baubles-227083:2224857")
+    // Core Thaumcraft addon dependencies.
+    // Use the GTNH "dev" builds (already deobfuscated). ThaumicTinkerer below pulls these
+    // exact coordinates transitively, so declaring them directly guarantees a single copy of
+    // Thaumcraft and Baubles on the runtime classpath (no duplicate-mod crash).
+    devOnlyNonPublishable("thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:Baubles-Expanded:2.2.25-GTNH:dev")
 
-    //implementation("curse.maven:tabula-minecraft-modeler-229092:2232293")
-    //implementation("curse.maven:ichunutil-229060:2338148")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.23-GTNH:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GTNHLib:0.12.12:dev")
 
-    implementation("curse.maven:waila-73488:2417924")
+    // NOTE: every obfuscated 1.7.10 CurseMaven mod jar must be wrapped in rfg.deobf(...),
+    // otherwise the dev runtime loads raw SRG names and crashes with NoSuchMethodError.
+
+    //implementation(rfg.deobf("curse.maven:tabula-minecraft-modeler-229092:2232293"))
+    //implementation(rfg.deobf("curse.maven:ichunutil-229060:2338148"))
+
+    devOnlyNonPublishable(rfg.deobf("curse.maven:waila-73488:2417924"))
 
     //auxiliar libs, fixes and integrations
-    implementation("curse.maven:thaumcraft-4-patched-1297690:9723408")
-    implementation("curse.maven:thaumcraft-integration-1018962:6151131")
-    implementation("curse.maven:salis-arcana-1162488:9402623")
-    implementation("curse.maven:nemexlib-1309661:8866478")
+    implementation(rfg.deobf("curse.maven:thaumcraft-4-patched-1297690:9723408"))
+    implementation(rfg.deobf("curse.maven:thaumcraft-integration-1018962:6151131"))
+    implementation(rfg.deobf("curse.maven:salis-arcana-1162488:9402623"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:nemexlib-1309661:8866478"))
 
-    //NEI
-    compileOnly("codechicken:CodeChickenLib:1.7.10-1.1.3.141:dev")
-    runtimeOnly("codechicken:CodeChickenLib:1.7.10-1.1.3.141:dev")
-    runtimeOnly("codechicken:CodeChickenCore:1.7.10-1.0.7.48:dev")
-    runtimeOnly("codechicken:NotEnoughItems:1.7.10-1.0.5.120:universal")
-
-    //implementation("curse.maven:brandons-core-231382:2292125")
-    //implementation("curse.maven:forge-nbtedit-for-1-7-10-381388:2949679")
+    //implementation(rfg.deobf("curse.maven:brandons-core-231382:2292125"))
+    //implementation(rfg.deobf("curse.maven:forge-nbtedit-for-1-7-10-381388:2949679"))
 
     //thaum nei
-    implementation("curse.maven:thaumcraft-nei-plugin-225095:2241913")
+    //implementation(rfg.deobf("curse.maven:thaumcraft-nei-plugin-225095:2241913"))
 
     //integrations
-    implementation("curse.maven:avaritia-233785:2519595")
-    //implementation("curse.maven:draconic-evolution-223565:2313451")
-    implementation("curse.maven:howling-moon-236149:2326149")
-    implementation("curse.maven:thaumic-additions-232564:2417787")
-    implementation("curse.maven:thaumic-tinkerer-75598:2232793")
-    implementation("curse.maven:automagy-222153:2285272")
-    implementation("curse.maven:tainted-magic-231061:3634109")
-    implementation("curse.maven:worldedit-225608:2309699")
-    implementation("curse.maven:natures-compass-252848:2451823")
-    implementation("curse.maven:waila-73488:2230518")
-    //implementation("curse.maven:kekztech-350844:2954805")
+    implementation(rfg.deobf("curse.maven:avaritia-233785:2519595"))
+    //implementation(rfg.deobf("curse.maven:draconic-evolution-223565:2313451"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:howling-moon-236149:2326149"))
+    // GTNH ThaumicTinkerer (the CurseMaven original crashes with IllegalAccessError on
+    // EntityPlayer.itemInUse). Exclude its optional AE2/ThaumicBoots integrations: they drag
+    // a raw obfuscated cofh-core jar into the dev runtime and this addon doesn't use them.
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:ThaumicTinkerer:2.13.6:dev") {
+        exclude group: "com.github.GTNewHorizons", module: "Applied-Energistics-2-NH"
+        exclude group: "com.github.GTNewHorizons", module: "ThaumicBoots"
+    }
+    devOnlyNonPublishable(rfg.deobf("curse.maven:automagy-222153:2285272"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:tainted-magic-231061:3634109"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:worldedit-225608:2309699"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:natures-compass-252848:2451823"))
+    devOnlyNonPublishable(rfg.deobf("curse.maven:waila-73488:2230518"))
+    //implementation(rfg.deobf("curse.maven:kekztech-350844:2954805"))
 
     //external - real utility libs
     compileOnly("org.projectlombok:lombok:1.18.48")
@@ -84,4 +90,5 @@ dependencies {
 
     testCompileOnly("org.projectlombok:lombok:1.18.48")
     testAnnotationProcessor("org.projectlombok:lombok:1.18.48")
+
 }

@@ -108,14 +108,14 @@ public class BlockAspectCrop extends EzacianCustomBlockCrop {
             }
         }
 
-        if (asps != null) {
+        if (asps != null && asps.size() > 0) {
             itemSeed.setAspects(stackSeed, new AspectList().add(asps.getAspects()[0], 2));
             itemToDrop.add(stackSeed);
             int amountAspectBonus = asps.size() - 1;
             if (metadata >= this.stages - 1) {
                 itemCrystal.setAspects(stackCrystal, asps);
                 for (int i = 0; i < 4 + (fortune + amountAspectBonus); ++i) {
-                    if (world.rand.nextInt(15 - fortune) <= metadata) {
+                    if (world.rand.nextInt(Math.max(1, 15 - fortune)) <= metadata) {
                         stackCrystal.stackSize++;
                     }
                 }
@@ -154,7 +154,7 @@ public class BlockAspectCrop extends EzacianCustomBlockCrop {
     public void applyIndirectGrow(World world, int x, int y, int z, TileEntityAspectCrop te, int meta, float ratio) {
         float f = this.getGrowthRate(world, x, y, z);
 
-        int chance = world.rand.nextInt((int) (ratio / f) - 1);
+        int chance = world.rand.nextInt(Math.max(1, (int) (ratio / f) - 1));
         if (meta < this.stages - 1) {
             if (chance == 0) {
                 ++meta;

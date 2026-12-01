@@ -473,7 +473,7 @@ public class TileEntityShadowAlchemyFurnace extends TileThaumcraft implements IS
         if (this.bellowsAmount > 0) {
             expulsionSpeed = expulsionSpeed + this.bellowsAmount;
         }
-        if (this.ticks % (20 / expulsionSpeed) == 0 && this.visAspects.size() > 0) {
+        if (this.ticks % Math.max(1, 20 / Math.max(1, expulsionSpeed)) == 0 && this.visAspects.size() > 0) {
             AspectList aspectsAlembicDummy = new AspectList();
 
             TileEntity te;

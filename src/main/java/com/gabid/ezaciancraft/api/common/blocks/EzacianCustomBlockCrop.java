@@ -88,7 +88,7 @@ public class EzacianCustomBlockCrop extends BlockCrops {
         boolean flag2 = block4 == this || block5 == this || block6 == this || block7 == this;
 
         for (int l = x - 1; l <= x + 1; ++l) {
-            for (int i1 = y - 1; i1 <= y + 1; ++i1) {
+            for (int i1 = z - 1; i1 <= z + 1; ++i1) {
                 float f1 = 0.0F;
 
                 if (world.getBlock(l, y - 1, i1)

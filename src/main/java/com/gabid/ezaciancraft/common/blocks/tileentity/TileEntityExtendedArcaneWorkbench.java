@@ -47,9 +47,9 @@ public class TileEntityExtendedArcaneWorkbench extends TileArcaneWorkbench {
     }
 
     @Override
-    public boolean func_94041_b(int i, ItemStack itemstack) {
+    public boolean isItemValidForSlot(int i, ItemStack itemstack) {
         if (i == 10) {
-            return this.func_70301_a(10)
+            return this.getStackInSlot(10)
                 .getItem() instanceof ItemWandCasting;
         } else {
             return true;
