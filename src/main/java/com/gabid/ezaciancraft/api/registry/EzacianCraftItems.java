@@ -80,7 +80,7 @@ public class EzacianCraftItems {
         ezaciancraftTabIconItem.setTextureName(new ResourceLocation(MODID, "ezacianSymbol").toString());
         GameRegistry.registerItem(ezaciancraftTabIconItem, ezaciancraftTabIconItem.getUnlocalizedName(), MODID);
 
-        if(enableDebugItems) {
+        if (enableDebugItems) {
             debugItem = new ItemDebugger();
             GameRegistry.registerItem(debugItem, debugItem.getUnlocalizedName(), MODID);
         }

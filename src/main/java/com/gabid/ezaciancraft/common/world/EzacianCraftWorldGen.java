@@ -1,19 +1,5 @@
 package com.gabid.ezaciancraft.common.world;
 
-import java.util.Random;
-
-import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
-import net.minecraft.world.World;
-import net.minecraft.world.chunk.IChunkProvider;
-import net.minecraft.world.gen.feature.WorldGenMinable;
-
-import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
-import com.gabid.ezaciancraft.api.registry.EzacianCraftResources;
-
-import cpw.mods.fml.common.IWorldGenerator;
-import thaumcraft.common.lib.world.ThaumcraftWorldGenerator;
-
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMaxVeinSize;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMaxYGen;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMinVeinSize;
@@ -32,6 +18,20 @@ import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMa
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMinVeinSize;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMinYGen;
 import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedVeinsPerChunk;
+
+import java.util.Random;
+
+import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.world.World;
+import net.minecraft.world.chunk.IChunkProvider;
+import net.minecraft.world.gen.feature.WorldGenMinable;
+
+import com.gabid.ezaciancraft.api.registry.EzacianCraftBlocks;
+import com.gabid.ezaciancraft.api.registry.EzacianCraftResources;
+
+import cpw.mods.fml.common.IWorldGenerator;
+import thaumcraft.common.lib.world.ThaumcraftWorldGenerator;
 
 public class EzacianCraftWorldGen implements IWorldGenerator {
 
@@ -57,16 +57,43 @@ public class EzacianCraftWorldGen implements IWorldGenerator {
     private void generateInOverworld(World world, int chunkX, int chunkZ, Random random) {
         // void seed and shadow ore gen
         if (world.provider.getBiomeGenForCoords(chunkX, chunkZ) == ThaumcraftWorldGenerator.biomeTaint) {
-            if(enableVoidSeedGeneration)
-                this.addOre(EzacianCraftBlocks.voidSeedOre, world, random, chunkX, chunkZ, voidSeedMinVeinSize, voidSeedMaxVeinSize, voidSeedVeinsPerChunk, voidSeedMinYGen, voidSeedMaxYGen);
+            if (enableVoidSeedGeneration) this.addOre(
+                EzacianCraftBlocks.voidSeedOre,
+                world,
+                random,
+                chunkX,
+                chunkZ,
+                voidSeedMinVeinSize,
+                voidSeedMaxVeinSize,
+                voidSeedVeinsPerChunk,
+                voidSeedMinYGen,
+                voidSeedMaxYGen);
 
-            if(enableShadowVoidMetalGeneration)
-                this.addOre(EzacianCraftResources.shadowVoidMetalResources.getResourceOreBlock(), world, random, chunkX, chunkZ, shadowVoidMetalMinVeinSize, shadowVoidMetalMaxVeinSize, shadowVoidMetalVeinsPerChunk, shadowVoidMetalMinYGen, shadowVoidMetalMaxYGen);
+            if (enableShadowVoidMetalGeneration) this.addOre(
+                EzacianCraftResources.shadowVoidMetalResources.getResourceOreBlock(),
+                world,
+                random,
+                chunkX,
+                chunkZ,
+                shadowVoidMetalMinVeinSize,
+                shadowVoidMetalMaxVeinSize,
+                shadowVoidMetalVeinsPerChunk,
+                shadowVoidMetalMinYGen,
+                shadowVoidMetalMaxYGen);
         }
 
         // crystalyium gen
-        if(enableCrystalyiumGeneration)
-            this.addOre(EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(), world, random, chunkX, chunkZ, crystalyiumMinVeinSize, crystalyiumMaxVeinSize, crystalyiumVeinsPerChunk, crystalyiumMinYGen, crystalyiumMaxYGen);
+        if (enableCrystalyiumGeneration) this.addOre(
+            EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(),
+            world,
+            random,
+            chunkX,
+            chunkZ,
+            crystalyiumMinVeinSize,
+            crystalyiumMaxVeinSize,
+            crystalyiumVeinsPerChunk,
+            crystalyiumMinYGen,
+            crystalyiumMaxYGen);
     }
 
     private void generateInNether(World world, int chunkX, int chunkZ, Random random) {
