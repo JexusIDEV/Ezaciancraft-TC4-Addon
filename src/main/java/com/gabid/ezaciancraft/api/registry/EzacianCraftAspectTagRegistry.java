@@ -21,18 +21,18 @@ import com.gabid.ezaciancraft.api.aspects.AspectHelper;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
+import thaumcraft.common.config.ConfigItems;
 
 /// class which set the aspects of blocks or items what doesn't have their aspects by the research system.
 public class EzacianCraftAspectTagRegistry {
 
     public static void postInitAddExtraTagObjects() {
-        // Extra aspects for items Thaumcraft (or other mods) already registered. Must run after their postInit,
-        // which is guaranteed by `required-after:Thaumcraft`.
-        //
-        // Primordial pearl (ConfigItems.itemEldritchObject, meta 3) already has all six primals at 16 each. Adding a
-        // 7th aspect makes Thaumcraft cull one aspect when it displays/scan the item, so only enable this if the
-        // PRIMORDIUM aspect is actually defined and you are aware of that.
-        // AspectHelper.addAspectsToObject(ConfigItems.itemEldritchObject, 3, new AspectList().add(PRIMORDIUM, 16));
+        if (EzacianCraftAspects.PRIMORDIUM != null) {
+            AspectHelper.addAspectsToObject(
+                ConfigItems.itemEldritchObject,
+                3,
+                new AspectList().add(EzacianCraftAspects.PRIMORDIUM, 16));
+        }
     }
 
     public static void initObjectAspects() {

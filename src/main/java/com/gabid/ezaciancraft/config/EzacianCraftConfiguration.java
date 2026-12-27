@@ -1,10 +1,9 @@
 package com.gabid.ezaciancraft.config;
 
-import java.io.File;
-
+import com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders;
 import net.minecraftforge.common.config.Configuration;
 
-import com.gabid.ezaciancraft.api.registry.EzacianCraftTypeRenders;
+import java.io.File;
 
 public class EzacianCraftConfiguration {
 
@@ -58,6 +57,34 @@ public class EzacianCraftConfiguration {
     // *Extended Workbench
     public static int extraDiscountWorkbenchValue = 5;
 
+    //**World Gen
+    //*Ores
+    public static int crystalyiumMinVeinSize = 1;
+    public static int crystalyiumMaxVeinSize = 4;
+    public static int crystalyiumVeinsPerChunk = 4;
+    public static int crystalyiumMinYGen = 8;
+    public static int crystalyiumMaxYGen = 12;
+
+    public static int shadowVoidMetalMinVeinSize = 1;
+    public static int shadowVoidMetalMaxVeinSize = 8;
+    public static int shadowVoidMetalVeinsPerChunk = 4;
+    public static int shadowVoidMetalMinYGen = 1;
+    public static int shadowVoidMetalMaxYGen = 8;
+
+    public static int voidSeedMinVeinSize = 1;
+    public static int voidSeedMaxVeinSize = 6;
+    public static int voidSeedVeinsPerChunk = 8;
+    public static int voidSeedMinYGen = 6;
+    public static int voidSeedMaxYGen = 16;
+
+    public static boolean enableVoidSeedGeneration = true;
+    public static boolean enableCrystalyiumGeneration = true;
+    public static boolean enableShadowVoidMetalGeneration = true;
+
+    //**General
+
+    public static boolean enableDebugItems = true;
+
     public static void initConfig(File file) {
         if (config == null) {
             config = new Configuration(file);
@@ -71,6 +98,139 @@ public class EzacianCraftConfiguration {
     }
 
     public static void syncConfigurations() {
+        // World Gen
+        enableVoidSeedGeneration = config
+            .get(
+                CAT_WORLDGEN,
+                "enableVoidSeedGeneration",
+                true,
+                "Allows the generation of this ore in the world.")
+            .getBoolean();
+
+        enableCrystalyiumGeneration = config
+            .get(
+                CAT_WORLDGEN,
+                "enableCrystalyiumGeneration",
+                true,
+                "Allows the generation of this ore in the world.")
+            .getBoolean();
+
+        enableShadowVoidMetalGeneration = config
+            .get(
+                CAT_WORLDGEN,
+                "enableShadowVoidMetalGeneration",
+                true,
+                "Allows the generation of this ore in the world.")
+            .getBoolean();
+
+        crystalyiumMinVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "crystalyiumMinVeinSize",
+                1,
+                "The minimum possible to generate the size vein.")
+            .getInt();
+        crystalyiumMaxVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "crystalyiumMaxVeinSize",
+                4,
+                "The maximum possible to generate the size vein.")
+            .getInt();
+        crystalyiumVeinsPerChunk = config
+            .get(
+                CAT_WORLDGEN,
+                "crystalyiumVeinsPerChunk",
+                4,
+                "The maximum chances to generate the vein on a chunk.")
+            .getInt();
+        crystalyiumMinYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "crystalyiumMinYGen",
+                8,
+                "The minimum possible on Y Axis to generate the vein.")
+            .getInt();
+        crystalyiumMaxYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "crystalyiumMaxYGen",
+                12,
+                "The maximum possible on Y Axis to generate the vein.")
+            .getInt();
+
+        voidSeedMinVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "voidSeedMinVeinSize",
+                1,
+                "The minimum possible to generate the size vein.")
+            .getInt();
+        voidSeedMaxVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "voidSeedMaxVeinSize",
+                6,
+                "The maximum possible to generate the size vein.")
+            .getInt();
+        voidSeedVeinsPerChunk = config
+            .get(
+                CAT_WORLDGEN,
+                "voidSeedVeinsPerChunk",
+                8,
+                "The maximum chances to generate the vein on a chunk.")
+            .getInt();
+        voidSeedMinYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "voidSeedMinYGen",
+                6,
+                "The minimum possible on Y Axis to generate the vein.")
+            .getInt();
+        voidSeedMaxYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "voidSeedMaxYGen",
+                16,
+                "The maximum possible on Y Axis to generate the vein.")
+            .getInt();
+
+        shadowVoidMetalMinVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "shadowVoidMetalMinVeinSize",
+                1,
+                "The minimum possible to generate the size vein.")
+            .getInt();
+        shadowVoidMetalMaxVeinSize = config
+            .get(
+                CAT_WORLDGEN,
+                "shadowVoidMetalMaxVeinSize",
+                8,
+                "The maximum possible to generate the size vein.")
+            .getInt();
+        shadowVoidMetalVeinsPerChunk = config
+            .get(
+                CAT_WORLDGEN,
+                "shadowVoidMetalVeinsPerChunk",
+                4,
+                "The maximum chances to generate the vein on a chunk.")
+            .getInt();
+        shadowVoidMetalMinYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "shadowVoidMetalMinYGen",
+                1,
+                "The minimum possible on Y Axis to generate the vein.")
+            .getInt();
+        shadowVoidMetalMaxYGen = config
+            .get(
+                CAT_WORLDGEN,
+                "shadowVoidMetalMaxYGen",
+                8,
+                "The maximum possible on Y Axis to generate the vein.")
+            .getInt();
+
         // Aspects
         allowAspectTempus = config
             .get(
@@ -284,6 +444,11 @@ public class EzacianCraftConfiguration {
         EzacianCraftTypeRenders.CUSTOM_RESERVOIR_RENDER_ID = config
             .get(CAT_RENDERING, "customReservoirTypeRender", -1, genericRenderComment, -1, 1)
             .getInt();
+
+        //**General
+        enableDebugItems = config
+            .get(CAT_GENERAL, "enableDebugItems", true, "Enables the registration of certain debug items that the dev uses for debugging duh.")
+            .getBoolean();
 
         if (config.hasChanged()) {
             config.save();

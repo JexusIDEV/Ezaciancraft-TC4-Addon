@@ -3,6 +3,7 @@ package com.gabid.ezaciancraft.api.registry;
 import static com.gabid.ezaciancraft.CoreMod.MODID;
 import static com.gabid.ezaciancraft.api.EzacianCraftGeneralLang.*;
 import static com.gabid.ezaciancraft.api.registry.EzacianCraftCreativeTab.EZACIANCRAFT_TAB;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.enableDebugItems;
 
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
@@ -79,8 +80,10 @@ public class EzacianCraftItems {
         ezaciancraftTabIconItem.setTextureName(new ResourceLocation(MODID, "ezacianSymbol").toString());
         GameRegistry.registerItem(ezaciancraftTabIconItem, ezaciancraftTabIconItem.getUnlocalizedName(), MODID);
 
-        debugItem = new ItemDebugger();
-        GameRegistry.registerItem(debugItem, debugItem.getUnlocalizedName(), MODID);
+        if(enableDebugItems) {
+            debugItem = new ItemDebugger();
+            GameRegistry.registerItem(debugItem, debugItem.getUnlocalizedName(), MODID);
+        }
 
         // resources
         ezacianPlates = new ItemEzacianPlates();

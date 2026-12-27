@@ -6,6 +6,8 @@
   "refmap": "mixins.ezaciancraft.refmap.json",
   "target": "@env(DEFAULT)",
   "mixins": [
+    "MixinCullTagsKeepAllPrimals",
+    "MixinExtendedWorkbenchVisDiscount"
   ],
   "client": [
     "MixinCorrectWandStatusRender"

@@ -14,6 +14,25 @@ import com.gabid.ezaciancraft.api.registry.EzacianCraftResources;
 import cpw.mods.fml.common.IWorldGenerator;
 import thaumcraft.common.lib.world.ThaumcraftWorldGenerator;
 
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMaxVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMaxYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMinVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumMinYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.crystalyiumVeinsPerChunk;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.enableCrystalyiumGeneration;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.enableShadowVoidMetalGeneration;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.enableVoidSeedGeneration;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.shadowVoidMetalMaxVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.shadowVoidMetalMaxYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.shadowVoidMetalMinVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.shadowVoidMetalMinYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.shadowVoidMetalVeinsPerChunk;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMaxVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMaxYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMinVeinSize;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedMinYGen;
+import static com.gabid.ezaciancraft.config.EzacianCraftConfiguration.voidSeedVeinsPerChunk;
+
 public class EzacianCraftWorldGen implements IWorldGenerator {
 
     @Override
@@ -38,32 +57,16 @@ public class EzacianCraftWorldGen implements IWorldGenerator {
     private void generateInOverworld(World world, int chunkX, int chunkZ, Random random) {
         // void seed and shadow ore gen
         if (world.provider.getBiomeGenForCoords(chunkX, chunkZ) == ThaumcraftWorldGenerator.biomeTaint) {
-            this.addOre(EzacianCraftBlocks.voidSeedOre, world, random, chunkX, chunkZ, 1, 6, 8, 6, 16);
-            this.addOre(
-                EzacianCraftResources.shadowVoidMetalResources.getResourceOreBlock(),
-                world,
-                random,
-                chunkX,
-                chunkZ,
-                1,
-                8,
-                4,
-                1,
-                8);
+            if(enableVoidSeedGeneration)
+                this.addOre(EzacianCraftBlocks.voidSeedOre, world, random, chunkX, chunkZ, voidSeedMinVeinSize, voidSeedMaxVeinSize, voidSeedVeinsPerChunk, voidSeedMinYGen, voidSeedMaxYGen);
+
+            if(enableShadowVoidMetalGeneration)
+                this.addOre(EzacianCraftResources.shadowVoidMetalResources.getResourceOreBlock(), world, random, chunkX, chunkZ, shadowVoidMetalMinVeinSize, shadowVoidMetalMaxVeinSize, shadowVoidMetalVeinsPerChunk, shadowVoidMetalMinYGen, shadowVoidMetalMaxYGen);
         }
 
         // crystalyium gen
-        this.addOre(
-            EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(),
-            world,
-            random,
-            chunkX,
-            chunkZ,
-            1,
-            4,
-            4,
-            8,
-            12);
+        if(enableCrystalyiumGeneration)
+            this.addOre(EzacianCraftResources.crudeCrystalyiumResources.getResourceOreBlock(), world, random, chunkX, chunkZ, crystalyiumMinVeinSize, crystalyiumMaxVeinSize, crystalyiumVeinsPerChunk, crystalyiumMinYGen, crystalyiumMaxYGen);
     }
 
     private void generateInNether(World world, int chunkX, int chunkZ, Random random) {
